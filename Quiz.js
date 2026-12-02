@@ -14,4 +14,3 @@ console.log(getMonthName(12));
 console.log(getMonthName(5));
 console.log(getMonthName(0));
 console.log(getMonthName(13));
- 
