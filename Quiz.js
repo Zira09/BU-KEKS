@@ -1,5 +1,5 @@
 function getMonthName(number){
-    const month = ["January", "February", "March", "April", "May", "June", "July", "September", "October", "November", "December"]
+    const month = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
     if(number == 1){
         return month[0];
     }else if(number == 2){
@@ -25,9 +25,9 @@ function getMonthName(number){
     }else if(number == 12){
         return month[11];
     }else{
-        return "Not a month number"
+        return "Invalid Month"
     }  
     
 }         
-module.export = getMonthName;
+module.exports = getMonthName;
 
