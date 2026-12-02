@@ -24,7 +24,10 @@ function getMonthName(number){
         return month[10];
     }else if(number == 12){
         return month[11];
+    }else{
+        return "Not a month number"
     }  
+    
 }         
 module.export = getMonthName;
 
