@@ -50,3 +50,8 @@ Timely Ride Requests: Allows students to book rides on time, especially for 7:00
 Simple Ride Status: Displays Requested, Accepted, or Completed so both students and drivers know when and where to meet.
 
 Out of Scope for Version 1: In-app wallet or card payments (cash or bank transfers remain the payment methods), live turn-by-turn map navigation, and app store downloads (the system runs in a phone browser).
+
+
+## System Architecture
+
+![BU-KEKS System Architecture](docs/BU-KEKS-Architecture.svg)

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120">
+<defs>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+    <path d="M1,1 L11,6 L1,11 Z" fill="#334155"/>
+  </marker>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#172033}
+    .heading{font-size:34px;font-weight:700}
+    .sub{font-size:17px;fill:#526078}
+    .section{font-size:20px;font-weight:700}
+    .label{font-size:18px;font-weight:700}
+    .small{font-size:15px;fill:#42516a}
+    .tiny{font-size:14px;fill:#42516a}
+    .layer{fill:#f8fafc;stroke:#94a3b8;stroke-width:2;rx:18}
+    .client{fill:#eaf2ff;stroke:#4778c7;stroke-width:2;rx:14}
+    .api{fill:#eef2ff;stroke:#6366a6;stroke-width:2;rx:14}
+    .module{fill:#ecfdf5;stroke:#29956a;stroke-width:2;rx:14}
+    .data{fill:#fff7ed;stroke:#d97706;stroke-width:2;rx:14}
+    .external{fill:#f5f3ff;stroke:#8b5cf6;stroke-width:2;rx:14}
+    .optional{fill:#fff;stroke:#a78bfa;stroke-width:2;stroke-dasharray:8 6;rx:14}
+    .arrow{stroke:#334155;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    .dash{stroke:#7c3aed;stroke-width:2.5;fill:none;stroke-dasharray:8 6;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="1600" height="1120" fill="#ffffff"/>
+<text x="800" y="58" text-anchor="middle" class="heading">BU-KEKS — System Architecture</text>
+<text x="800" y="88" text-anchor="middle" class="sub">Modular monolith · Node.js + Express · PostgreSQL on Supabase</text>
+
+<!-- clients -->
+<rect x="90" y="125" width="1420" height="125" class="layer"/>
+<text x="120" y="158" class="section">1. User Interfaces</text>
+<rect x="300" y="175" width="390" height="55" class="client"/>
+<text x="495" y="209" text-anchor="middle" class="label">Student Interface</text>
+<rect x="910" y="175" width="390" height="55" class="client"/>
+<text x="1105" y="209" text-anchor="middle" class="label">Verified Driver Interface</text>
+<text x="800" y="225" text-anchor="middle" class="tiny">Web or mobile client — final platform to be confirmed by the team</text>
+
+<!-- API layers -->
+<rect x="90" y="280" width="1420" height="430" class="layer"/>
+<text x="120" y="315" class="section">2. Backend Application — Modular Monolith (Node.js + Express)</text>
+<rect x="220" y="345" width="1160" height="58" class="api"/>
+<text x="800" y="382" text-anchor="middle" class="label">Routes / API Endpoints</text>
+<rect x="220" y="425" width="1160" height="58" class="api"/>
+<text x="800" y="462" text-anchor="middle" class="label">Middleware</text>
+<text x="800" y="479" text-anchor="middle" class="tiny">Authentication checks · Request validation · Error handling</text>
+<rect x="220" y="505" width="1160" height="58" class="api"/>
+<text x="800" y="542" text-anchor="middle" class="label">Controllers</text>
+<text x="800" y="559" text-anchor="middle" class="tiny">Handle requests and coordinate module operations</text>
+
+<!-- modules -->
+<text x="800" y="600" text-anchor="middle" class="section">Feature Modules</text>
+<rect x="130" y="620" width="300" height="68" class="module"/>
+<text x="280" y="648" text-anchor="middle" class="label">Authentication</text>
+<text x="280" y="671" text-anchor="middle" class="tiny">Student and verified driver accounts</text>
+<rect x="470" y="620" width="300" height="68" class="module"/>
+<text x="620" y="648" text-anchor="middle" class="label">Campus Stops &amp; Zones</text>
+<text x="620" y="671" text-anchor="middle" class="tiny">Predefined pickup and drop-off points</text>
+<rect x="810" y="620" width="300" height="68" class="module"/>
+<text x="960" y="648" text-anchor="middle" class="label">Ride Requests &amp; Matching</text>
+<text x="960" y="671" text-anchor="middle" class="tiny">Requests, driver acceptance, capacity</text>
+<rect x="1150" y="620" width="300" height="68" class="module"/>
+<text x="1300" y="648" text-anchor="middle" class="label">Ride Status Tracking</text>
+<text x="1300" y="671" text-anchor="middle" class="tiny">Requested · Accepted · Completed</text>
+
+<!-- lower data -->
+<rect x="90" y="745" width="1420" height="140" class="layer"/>
+<rect x="220" y="775" width="470" height="78" class="data"/>
+<text x="455" y="807" text-anchor="middle" class="label">Models / Data Access</text>
+<text x="455" y="832" text-anchor="middle" class="small">Read and write application data</text>
+<rect x="910" y="775" width="470" height="78" class="data"/>
+<text x="1145" y="807" text-anchor="middle" class="label">PostgreSQL Database</text>
+<text x="1145" y="832" text-anchor="middle" class="small">Hosted and managed with Supabase</text>
+
+<!-- shared and external -->
+<rect x="90" y="920" width="650" height="145" class="layer"/>
+<text x="120" y="953" class="section">Shared Backend Concerns</text>
+<text x="140" y="990" class="small">• Central validation and consistent error responses</text>
+<text x="140" y="1020" class="small">• Logging and common utilities</text>
+
+<rect x="790" y="920" width="720" height="145" class="layer"/>
+<text x="820" y="953" class="section">External Services</text>
+<rect x="825" y="975" width="190" height="65" class="external"/>
+<text x="920" y="1002" text-anchor="middle" class="label">Google Maps API</text>
+<text x="920" y="1023" text-anchor="middle" class="tiny">Location / routes</text>
+<rect x="1055" y="975" width="190" height="65" class="external"/>
+<text x="1150" y="1002" text-anchor="middle" class="label">Firebase FCM</text>
+<text x="1150" y="1023" text-anchor="middle" class="tiny">Push notifications</text>
+<rect x="1285" y="975" width="190" height="65" class="optional"/>
+<text x="1380" y="1002" text-anchor="middle" class="label">Paystack / Flutterwave</text>
+<text x="1380" y="1023" text-anchor="middle" class="tiny">Optional, if online payment is added</text>
+
+<!-- arrows -->
+<path d="M495 230 V265 H800 V345" class="arrow"/>
+<path d="M1105 230 V265 H800" class="arrow"/>
+<path d="M800 403 V425" class="arrow"/>
+<path d="M800 483 V505" class="arrow"/>
+<path d="M800 563 V590" class="arrow"/>
+<path d="M280 688 V730 H455 V775" class="arrow"/>
+<path d="M620 688 V730 H455" class="arrow"/>
+<path d="M960 688 V730 H455" class="arrow"/>
+<path d="M1300 688 V730 H455" class="arrow"/>
+<path d="M690 814 H910" class="arrow"/>
+<path d="M800 563 H1480 V955 H1245" class="dash"/>
+<text x="1490" y="746" text-anchor="end" class="tiny">Integrations where required</text>
+<text x="800" y="1092" text-anchor="middle" class="tiny">Note: Payment integration is optional. The team is not building its own map; Google Maps is an external service.</text>
+</svg>
